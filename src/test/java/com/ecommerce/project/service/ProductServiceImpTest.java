@@ -182,7 +182,7 @@ class ProductServiceImpTest {
         when(cart.getCartId()).thenReturn(12L);
         when(modelMapper.map(savedProduct, ProductDTO.class)).thenReturn(result);
 
-        ProductDTO actual = productService.deleteProduct(productId);
+        ProductDTO actual = productService.deleteProduct(productId, true);
 
         assertSame(result, actual);
         verify(product).setStatus(SystemConstants.INACTIVE);
@@ -196,7 +196,7 @@ class ProductServiceImpTest {
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
-                () -> productService.deleteProduct(1L));
+                () -> productService.deleteProduct(1L, true));
     }
 
     @Test
@@ -213,7 +213,7 @@ class ProductServiceImpTest {
         when(authUtil.loggedInUser()).thenReturn(otherUser);
 
         assertThrows(EcommerceException.class,
-                () -> productService.deleteProduct(1L));
+                () -> productService.deleteProduct(1L, true));
 
         verify(productRepository, never()).save(any());
     }

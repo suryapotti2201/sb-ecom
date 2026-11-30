@@ -65,13 +65,13 @@ class ProductControllerTest {
         Long productId = 25L;
         ProductDTO deletedProduct = org.mockito.Mockito.mock(ProductDTO.class);
 
-        when(productService.deleteProduct(productId)).thenReturn(deletedProduct);
+        when(productService.deleteProduct(productId, true)).thenReturn(deletedProduct);
 
         ResponseEntity<ProductDTO> response = productController.deleteProduct(productId);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertSame(deletedProduct, response.getBody());
-        verify(productService).deleteProduct(productId);
+        verify(productService).deleteProduct(productId, true);
     }
 
     @Test

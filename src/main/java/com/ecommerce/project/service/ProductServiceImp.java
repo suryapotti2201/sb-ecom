@@ -107,12 +107,13 @@ public class ProductServiceImp implements ProductService{
 
     @Override
     @Transactional
-    public ProductDTO deleteProduct(Long productId) {
+    public ProductDTO deleteProduct(Long productId, Boolean validationForLoginUser) {
         log.info("ProductServiceImp => deleteProduct : In");
-        Optional<Product> optionalProduct = productRepository.findByProductIdAndStatus(productId, SystemConstants.ACTIVE);
-        if(optionalProduct.isPresent()){
-            Product product = optionalProduct.get();
-            if(!product.getSeller().getUserId().equals(authUtil.loggedInUser().getUserId())){
+        Product product = productRepository.findById(productId).orElseThrow(
+                () -> new ResourceNotFoundException("Product", "productId", productId)
+        );
+        if(product.getStatus() == SystemConstants.ACTIVE){
+            if(validationForLoginUser && !product.getSeller().getUserId().equals(authUtil.loggedInUser().getUserId())){
                 throw new EcommerceException(
                         "You do not have permission to modify or delete this product."
                 );
@@ -126,7 +127,7 @@ public class ProductServiceImp implements ProductService{
             log.info("ProductServiceImp => deleteProduct : Out");
             return modelMapper.map(updatedProduct, ProductDTO.class);
         }else {
-          throw new ResourceNotFoundException("Product", "productId", productId);
+            return modelMapper.map(product, ProductDTO.class);
         }
     }
 
