@@ -91,6 +91,7 @@ public class AddressServiceImpl implements AddressService{
         addressFromDataBase.setCity(addressDTO.getCity());
         addressFromDataBase.setPincode(addressDTO.getPincode());
         addressFromDataBase.setCountry(addressDTO.getCountry());
+        addressFromDataBase.setState(addressDTO.getState());
         addressFromDataBase.setStreet(addressDTO.getStreet());
         addressFromDataBase.setBuildingName(addressDTO.getBuildingName());
         addressFromDataBase.setLastUpdatedBy(authUtil.loggedInUser().getUserName());
