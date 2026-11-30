@@ -1,5 +1,6 @@
 package com.ecommerce.project.payload;
 
+import com.ecommerce.project.constants.SystemConstants;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -21,6 +22,14 @@ public class AddressDTO {
     @NotBlank(message = "City is required")
     @Size(max = 100, message = "City must not exceed {max} characters")
     private String city;
+
+    @NotBlank(message = "State is required")
+    @Pattern(
+            regexp = SystemConstants.INDIAN_STATE_OR_UT,
+            flags = Pattern.Flag.CASE_INSENSITIVE,
+            message = "State must be a valid Indian state or union territory"
+    )
+    private String state;
 
 
     @NotBlank(message = "Country is required")
