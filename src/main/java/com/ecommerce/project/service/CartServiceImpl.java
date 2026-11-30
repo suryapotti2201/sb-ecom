@@ -83,6 +83,7 @@ public class CartServiceImpl implements CartService{
         newCartItem.setLastUpdatedOn(LocalDateTime.now());
         cartItemRepository.save(newCartItem);
 
+        cart.getCartItems().add(newCartItem);
         cart.setTotalPrice(product.getSpecialPrice().multiply(BigDecimal.valueOf(quantity)).add( cart.getTotalPrice()));
         cart.setLastUpdatedBy(authUtil.loggedInUser().getUserName());
         cart.setLastUpdatedOn(LocalDateTime.now());
