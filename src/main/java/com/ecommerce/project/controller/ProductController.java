@@ -39,7 +39,7 @@ public class ProductController {
     @DeleteMapping("/app/seller/product/{productId}")
     public ResponseEntity<ProductDTO> deleteProduct(
             @PathVariable @Positive(message = "Product ID must be greater than zero") Long productId){
-        return new ResponseEntity<>(productService.deleteProduct(productId), HttpStatus.OK);
+        return new ResponseEntity<>(productService.deleteProduct(productId, true), HttpStatus.OK);
     }
 
     @PreAuthorize("hasRole('ROLE_SELLER')")

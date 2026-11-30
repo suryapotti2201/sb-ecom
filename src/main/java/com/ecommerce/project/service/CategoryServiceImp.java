@@ -100,7 +100,7 @@ public class CategoryServiceImp implements CategoryService{
         category.setLastUpdatedOn(LocalDateTime.now());
         Category updateCategory = categoryRepository.save(category);
         List<Product> products = productRepository.findByCategory(category);
-        products.forEach(product -> productService.deleteProduct(product.getProductId()));
+        products.forEach(product -> productService.deleteProduct(product.getProductId(), false));
         log.info("CategoryServiceImp => deleteCategory : Out");
         return modelMapper.map(updateCategory, CategoryDTO.class);
     }

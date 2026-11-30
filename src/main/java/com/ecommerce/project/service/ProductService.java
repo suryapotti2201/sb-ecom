@@ -8,7 +8,7 @@ public interface ProductService {
 
     ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder);
 
-    ProductDTO deleteProduct(Long productId);
+    ProductDTO deleteProduct(Long productId, Boolean validationForLoginUser);
 
     ProductDTO updateProduct(ProductDTO product, Long productId);
 

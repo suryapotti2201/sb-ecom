@@ -185,8 +185,8 @@ class CategoryServiceImpTest {
         assertEquals(SystemConstants.INACTIVE, category.getStatus());
         assertEquals("admin", category.getLastUpdatedBy());
         verify(categoryRepository).save(category);
-        verify(productService).deleteProduct(1L);
-        verify(productService).deleteProduct(2L);
+        verify(productService).deleteProduct(1L, false);
+        verify(productService).deleteProduct(2L, false);
     }
 
     @Test
