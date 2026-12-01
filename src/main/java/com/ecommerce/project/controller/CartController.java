@@ -46,7 +46,6 @@ public class CartController {
     public ResponseEntity<CartDTO> getCartForCurrentUser(){
         log.info("CartController => getCardById : In");
         CartDTO cartDTO = cartService.getCart();
-        log.info("cartDTO : {}", cartDTO.toString());
         log.info("CartController => getCardById : Out");
         return new ResponseEntity<>(cartDTO, HttpStatus.OK);
     }

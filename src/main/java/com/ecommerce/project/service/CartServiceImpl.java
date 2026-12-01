@@ -123,7 +123,7 @@ public class CartServiceImpl implements CartService{
         if(userCart == null){
             throw new EcommerceException("No Cart exist");
         }
-        Product product = productRepository.findByProductIdAndStatus(productId, SystemConstants.ACTIVE)
+        productRepository.findByProductIdAndStatus(productId, SystemConstants.ACTIVE)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Product", "productId", productId)
                 );
