@@ -43,8 +43,7 @@ public class CartController {
     }
 
     @GetMapping("/carts/user/cart")
-    public ResponseEntity<CartDTO> getCardById(){
-    public ResponseEntity<CartDTO> getCardPluginUser(){
+    public ResponseEntity<CartDTO> getCartForCurrentUser(){
         log.info("CartController => getCardById : In");
         CartDTO cartDTO = cartService.getCart();
         log.info("cartDTO : {}", cartDTO.toString());
