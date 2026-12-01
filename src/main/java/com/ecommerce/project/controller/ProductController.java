@@ -86,4 +86,11 @@ public class ProductController {
         return new ResponseEntity<>(productService.searchProductByKeyword(keyword, pageNumber, pageSize, sortBy,
                 sortOrder), HttpStatus.OK);
     }
+
+    @PatchMapping("/app/seller/product/{productId}/reactivate")
+    @PreAuthorize("hasRole('ROLE_SELLER')")
+    public ResponseEntity<ProductDTO> reactivateProduct(
+            @PathVariable @Positive(message = "Product ID must be greater than zero") Long productId){
+        return new ResponseEntity<>(productService.reactivateProduct(productId), HttpStatus.OK);
+    }
 }
