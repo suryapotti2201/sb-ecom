@@ -109,7 +109,7 @@ public class CartServiceImpl implements CartService{
         log.info("CartServiceImpl => getCart : In");
         Cart userCart = cartRepository.findByEmailId(authUtil.loggedInEmailId());
         if(userCart == null){
-            throw new EcommerceException("No Cart exist");
+            return  new CartDTO();
         }
         log.info("CartServiceImpl => getCart : Out");
         return  convertCartToCartDTO(userCart);
