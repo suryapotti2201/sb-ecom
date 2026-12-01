@@ -26,6 +26,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -244,5 +245,37 @@ public class ProductServiceImp implements ProductService{
         productResponse.setLastPage(productPage.isLast());
         log.info("ProductServiceImp => searchProductByKeyword : Out");
         return productResponse;
+    }
+
+    @Override
+    public ProductDTO reactivateProduct(Long productId) {
+        log.info("ProductServiceImp => reactivateProduct : In");
+
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Product", "productId", productId));
+
+        var status = product.getStatus();
+
+        if(!product.getSeller().getUserId().equals(authUtil.loggedInUser().getUserId())){
+            throw new EcommerceException(
+                    "You do not have permission to reactivate this product."
+            );
+        }
+
+        if (Objects.equals(SystemConstants.INACTIVE, status)) {
+            product.setStatus(SystemConstants.ACTIVE);
+            product.setLastUpdatedOn(LocalDateTime.now());
+            product.setLastUpdatedBy(authUtil.loggedInUser().getUserName());
+            product = productRepository.save(product);
+        } else if (!Objects.equals(SystemConstants.ACTIVE, status)) {
+            throw new EcommerceException(
+                    "Cannot reactivate product because its stored status is invalid."
+            );
+        }
+
+        ProductDTO response = modelMapper.map(product, ProductDTO.class);
+        log.info("ProductServiceImp => reactivateProduct : Out");
+        return response;
     }
 }
