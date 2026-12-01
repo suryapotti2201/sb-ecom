@@ -43,10 +43,9 @@ public class CartController {
     }
 
     @GetMapping("/carts/user/cart")
-    public ResponseEntity<CartDTO> getCardById(){
+    public ResponseEntity<CartDTO> getCartForCurrentUser(){
         log.info("CartController => getCardById : In");
         CartDTO cartDTO = cartService.getCart();
-        log.info("cartDTO : {}", cartDTO.toString());
         log.info("CartController => getCardById : Out");
         return new ResponseEntity<>(cartDTO, HttpStatus.OK);
     }
@@ -62,7 +61,7 @@ public class CartController {
     @PutMapping("/carts/products/{productId}/quantity/{quantity}")
     public ResponseEntity<CartDTO> updateCartProduct(
             @PathVariable @Positive(message = "Product ID must be greater than zero") Long productId,
-            @PathVariable @Positive(message = "Quantity must be at least 1") Integer quantity){
+            @PathVariable Integer quantity){
         log.info("CartController => updateCartProduct : In");
         CartDTO cartDTO = cartService.updateCartProduct(productId, quantity);
         log.info("CartController => updateCartProduct : Out");

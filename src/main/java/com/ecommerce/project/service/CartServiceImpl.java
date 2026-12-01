@@ -83,6 +83,7 @@ public class CartServiceImpl implements CartService{
         newCartItem.setLastUpdatedOn(LocalDateTime.now());
         cartItemRepository.save(newCartItem);
 
+        cart.getCartItems().add(newCartItem);
         cart.setTotalPrice(product.getSpecialPrice().multiply(BigDecimal.valueOf(quantity)).add( cart.getTotalPrice()));
         cart.setLastUpdatedBy(authUtil.loggedInUser().getUserName());
         cart.setLastUpdatedOn(LocalDateTime.now());
@@ -108,7 +109,7 @@ public class CartServiceImpl implements CartService{
         log.info("CartServiceImpl => getCart : In");
         Cart userCart = cartRepository.findByEmailId(authUtil.loggedInEmailId());
         if(userCart == null){
-            throw new EcommerceException("No Cart exist");
+            return  new CartDTO();
         }
         log.info("CartServiceImpl => getCart : Out");
         return  convertCartToCartDTO(userCart);
@@ -122,7 +123,7 @@ public class CartServiceImpl implements CartService{
         if(userCart == null){
             throw new EcommerceException("No Cart exist");
         }
-        Product product = productRepository.findByProductIdAndStatus(productId, SystemConstants.ACTIVE)
+        productRepository.findByProductIdAndStatus(productId, SystemConstants.ACTIVE)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Product", "productId", productId)
                 );

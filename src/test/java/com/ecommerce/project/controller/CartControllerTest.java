@@ -79,7 +79,7 @@ class CartControllerTest {
     void getCardByIdReturnsCurrentUsersCartWithOkStatus() {
         when(cartService.getCart()).thenReturn(cartDTO);
 
-        ResponseEntity<CartDTO> response = cartController.getCardById();
+        ResponseEntity<CartDTO> response = cartController.getCartForCurrentUser();
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertSame(cartDTO, response.getBody());
